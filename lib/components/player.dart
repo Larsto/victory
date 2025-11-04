@@ -141,17 +141,19 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconButton(
-                          onPressed: () {
-                            if (widget.topPlayer) {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .decrementPlayerOnePrimary();
-                            } else {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .decrementPlayerTwoPrimary();
-                            }
-                          },
+                          onPressed: widget.isPlayerSelected
+                              ? () {
+                                  if (widget.topPlayer) {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .decrementPlayerOnePrimary();
+                                  } else {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .decrementPlayerTwoPrimary();
+                                  }
+                                }
+                              : null,
                           icon: const Icon(Icons.remove_circle_outline),
                           iconSize: 20,
                         ),
@@ -172,17 +174,19 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () {
-                            if (widget.topPlayer) {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .incrementPlayerOnePrimary();
-                            } else {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .incrementPlayerTwoPrimary();
-                            }
-                          },
+                          onPressed: widget.isPlayerSelected
+                              ? () {
+                                  if (widget.topPlayer) {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .incrementPlayerOnePrimary();
+                                  } else {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .incrementPlayerTwoPrimary();
+                                  }
+                                }
+                              : null,
                           icon: const Icon(Icons.add_circle_outline),
                           iconSize: 20,
                         ),
@@ -217,17 +221,19 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         IconButton(
-                          onPressed: () {
-                            if (widget.topPlayer) {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .decrementPlayerOneSecondary();
-                            } else {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .decrementPlayerTwoSecondary();
-                            }
-                          },
+                          onPressed: widget.isPlayerSelected
+                              ? () {
+                                  if (widget.topPlayer) {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .decrementPlayerOneSecondary();
+                                  } else {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .decrementPlayerTwoSecondary();
+                                  }
+                                }
+                              : null,
                           icon: const Icon(Icons.remove_circle_outline),
                           iconSize: 20,
                         ),
@@ -248,17 +254,19 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () {
-                            if (widget.topPlayer) {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .incrementPlayerOneSecondary();
-                            } else {
-                              ref
-                                  .read(pointsProvider.notifier)
-                                  .incrementPlayerTwoSecondary();
-                            }
-                          },
+                          onPressed: widget.isPlayerSelected
+                              ? () {
+                                  if (widget.topPlayer) {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .incrementPlayerOneSecondary();
+                                  } else {
+                                    ref
+                                        .read(pointsProvider.notifier)
+                                        .incrementPlayerTwoSecondary();
+                                  }
+                                }
+                              : null,
                           icon: const Icon(Icons.add_circle_outline),
                           iconSize: 20,
                         ),

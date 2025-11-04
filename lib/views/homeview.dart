@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:victory/components/player.dart';
 import 'package:victory/components/points.dart';
-import 'package:victory/components/turn.dart';
 import 'package:victory/providers/points_provider.dart';
 import 'package:victory/providers/turn_provider.dart';
+import 'package:victory/providers/player_names_provider.dart';
 import 'package:victory/models/turn_state.dart';
 
 class VictoryApp extends StatelessWidget {
@@ -32,6 +32,21 @@ class VictoryView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final turnState = ref.watch(turnProvider);
     final pointsState = ref.watch(pointsProvider);
+    final playerNamesState = ref.watch(playerNamesProvider);
+
+    // Determine winner when game is over
+    String getWinnerMessage() {
+      if (turnState.number == 6 && turnState.phase == TurnPhase.top) {
+        if (pointsState.playerOnePoints > pointsState.playerTwoPoints) {
+          return '${playerNamesState.leftPlayerName} is Victorious!';
+        } else if (pointsState.playerTwoPoints > pointsState.playerOnePoints) {
+          return '${playerNamesState.rightPlayerName} is Victorious!';
+        } else {
+          return 'It\'s a Tie!';
+        }
+      }
+      return '';
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -39,7 +54,10 @@ class VictoryView extends ConsumerWidget {
         title: Text(title),
         actions: [
           IconButton(
-            onPressed: () => ref.read(turnProvider.notifier).reset(),
+            onPressed: () {
+              ref.read(turnProvider.notifier).reset();
+              ref.read(pointsProvider.notifier).reset();
+            },
             icon: const Icon(Icons.refresh),
             tooltip: 'Reset Game',
           ),
@@ -50,14 +68,30 @@ class VictoryView extends ConsumerWidget {
           children: <Widget>[
             Column(
               children: [
-                Text(
-                  'Turn ${turnState.number}',
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-                Text(
-                  '${turnState.phase == TurnPhase.top ? "Top" : "Bottom"} Phase',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
+                if (turnState.number == 6)
+                  // Show winner message when it's turn 6
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Text(
+                      getWinnerMessage(),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                  )
+                else ...[
+                  // Show normal turn info when not turn 6
+                  Text(
+                    'Turn ${turnState.number}',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  Text(
+                    '${turnState.phase == TurnPhase.top ? "Top" : "Bottom"} Phase',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                ],
               ],
             ),
             PointsComponent(),
@@ -81,15 +115,17 @@ class VictoryView extends ConsumerWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed:
-            (turnState.number == 5 && turnState.phase == TurnPhase.bottom)
-            ? () => ref.read(turnProvider.notifier).reset()
+        onPressed: (turnState.number == 6 && turnState.phase == TurnPhase.top)
+            ? () {
+                ref.read(turnProvider.notifier).reset();
+                ref.read(pointsProvider.notifier).reset();
+              }
             : () => ref.read(turnProvider.notifier).togglePhase(),
-        tooltip: (turnState.number == 5 && turnState.phase == TurnPhase.bottom)
+        tooltip: (turnState.number == 6 && turnState.phase == TurnPhase.top)
             ? 'Reset Game'
             : 'Toggle Phase',
         label: Text(
-          (turnState.number == 5 && turnState.phase == TurnPhase.bottom)
+          (turnState.number == 6 && turnState.phase == TurnPhase.top)
               ? 'End Game'
               : 'Next Turn',
         ),

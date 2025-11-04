@@ -15,8 +15,8 @@ class Turn extends _$Turn {
       // Change to bottom phase
       state = state.copyWith(phase: TurnPhase.bottom);
     } else {
-      // Change to top phase and increment turn number (max 5)
-      final nextTurnNumber = state.number < 5 ? state.number + 1 : 5;
+      // Change to top phase and increment turn number (max 6)
+      final nextTurnNumber = state.number < 6 ? state.number + 1 : 6;
       state = state.copyWith(phase: TurnPhase.top, number: nextTurnNumber);
     }
   }
