@@ -1,0 +1,22 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:victory/models/turn_state.dart';
+
+part 'turn_provider.g.dart';
+
+@riverpod
+class Turn extends _$Turn {
+  @override
+  TurnState build() {
+    return const TurnState(number: 1, phase: TurnPhase.top);
+  }
+
+  void togglePhase() {
+    if (state.phase == TurnPhase.top) {
+      // Change to bottom phase
+      state = state.copyWith(phase: TurnPhase.bottom);
+    } else {
+      // Change to top phase and increment turn number
+      state = state.copyWith(phase: TurnPhase.top, number: state.number + 1);
+    }
+  }
+}
