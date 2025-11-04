@@ -51,13 +51,16 @@ class TurnComponent extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              Icon(
-                leftIcon ?? Icons.arrow_upward_outlined,
-                color:
-                    textColor ??
-                    Theme.of(context).colorScheme.onPrimaryContainer,
-                size: 24,
-              ),
+              if (leftIcon != null)
+                Icon(
+                  leftIcon!,
+                  color:
+                      textColor ??
+                      Theme.of(context).colorScheme.onPrimaryContainer,
+                  size: 24,
+                )
+              else
+                const SizedBox(width: 24),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
@@ -71,13 +74,16 @@ class TurnComponent extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
               ),
-              Icon(
-                rightIcon ?? Icons.arrow_downward_outlined,
-                color:
-                    textColor ??
-                    Theme.of(context).colorScheme.onPrimaryContainer,
-                size: 24,
-              ),
+              if (rightIcon != null)
+                Icon(
+                  rightIcon!,
+                  color:
+                      textColor ??
+                      Theme.of(context).colorScheme.onPrimaryContainer,
+                  size: 24,
+                )
+              else
+                const SizedBox(width: 24),
             ],
           ),
         ],

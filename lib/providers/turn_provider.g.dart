@@ -6,7 +6,7 @@ part of 'turn_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$turnHash() => r'e3066da7f52d83b234fc6574b198932149ed5b68';
+String _$turnHash() => r'141b01a34a588150984df38e0502194a20c4a35b';
 
 /// See also [Turn].
 @ProviderFor(Turn)

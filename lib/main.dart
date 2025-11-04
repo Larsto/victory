@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:victory/views/homeview.dart';
+import 'package:victory/views/homeView.dart';
 
 void main() {
   runApp(

@@ -1,44 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:victory/providers/player_names_provider.dart';
 
-class PointsComponent extends StatefulWidget {
-  final String leftTopText;
+class PointsComponent extends ConsumerStatefulWidget {
   final String leftBottomText;
-  final String rightTopText;
   final String rightBottomText;
   final Color? backgroundColor;
   final Color? textColor;
   final double? width;
   final double? height;
-  final Function(String)? onLeftTopTextChanged;
-  final Function(String)? onRightTopTextChanged;
 
   const PointsComponent({
     super.key,
-    required this.leftTopText,
     required this.leftBottomText,
-    required this.rightTopText,
     required this.rightBottomText,
     this.backgroundColor,
     this.textColor,
     this.width,
     this.height,
-    this.onLeftTopTextChanged,
-    this.onRightTopTextChanged,
   });
 
   @override
-  State<PointsComponent> createState() => _PointsComponentState();
+  ConsumerState<PointsComponent> createState() => _PointsComponentState();
 }
 
-class _PointsComponentState extends State<PointsComponent> {
+class _PointsComponentState extends ConsumerState<PointsComponent> {
   late TextEditingController leftTopController;
   late TextEditingController rightTopController;
 
   @override
   void initState() {
     super.initState();
-    leftTopController = TextEditingController(text: widget.leftTopText);
-    rightTopController = TextEditingController(text: widget.rightTopText);
+    leftTopController = TextEditingController();
+    rightTopController = TextEditingController();
   }
 
   @override
@@ -50,6 +44,15 @@ class _PointsComponentState extends State<PointsComponent> {
 
   @override
   Widget build(BuildContext context) {
+    final playerNames = ref.watch(playerNamesProvider);
+
+    // Update controllers when provider state changes
+    if (leftTopController.text != playerNames.leftPlayerName) {
+      leftTopController.text = playerNames.leftPlayerName;
+    }
+    if (rightTopController.text != playerNames.rightPlayerName) {
+      rightTopController.text = playerNames.rightPlayerName;
+    }
     return Container(
       decoration: BoxDecoration(
         color:
@@ -82,7 +85,11 @@ class _PointsComponentState extends State<PointsComponent> {
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.zero,
                   ),
-                  onChanged: widget.onLeftTopTextChanged,
+                  onChanged: (value) {
+                    ref
+                        .read(playerNamesProvider.notifier)
+                        .updateLeftPlayerName(value);
+                  },
                 ),
                 Text(
                   widget.leftBottomText,
@@ -127,7 +134,11 @@ class _PointsComponentState extends State<PointsComponent> {
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.zero,
                   ),
-                  onChanged: widget.onRightTopTextChanged,
+                  onChanged: (value) {
+                    ref
+                        .read(playerNamesProvider.notifier)
+                        .updateRightPlayerName(value);
+                  },
                 ),
                 Text(
                   widget.rightBottomText,
