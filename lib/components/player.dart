@@ -72,8 +72,10 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
             Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
-          width: 1,
+          color: widget.isPlayerSelected
+              ? Colors.blue
+              : Theme.of(context).colorScheme.outline.withOpacity(0.2),
+          width: widget.isPlayerSelected ? 2 : 1,
         ),
       ),
       padding: const EdgeInsets.all(16),
@@ -84,10 +86,10 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
             decoration: BoxDecoration(
               color: widget.isPlayerSelected
                   ? Colors.blue.withOpacity(0.2)
-                  : Colors.red.withOpacity(0.2),
+                  : Colors.grey.withOpacity(0.2),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: widget.isPlayerSelected ? Colors.blue : Colors.red,
+                color: widget.isPlayerSelected ? Colors.blue : Colors.grey,
                 width: 2,
               ),
             ),
@@ -96,7 +98,7 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: widget.isPlayerSelected
                     ? Colors.blue[700]
-                    : Colors.red[700],
+                    : Colors.grey[700],
                 fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.center,

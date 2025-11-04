@@ -63,55 +63,61 @@ class VictoryView extends ConsumerWidget {
           ),
         ],
       ),
-      body: Center(
-        child: Column(
-          children: <Widget>[
-            Column(
-              children: [
-                if (turnState.number == 6)
-                  // Show winner message when it's turn 6
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Text(
-                      getWinnerMessage(),
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(
-                            color: Colors.green,
-                            fontWeight: FontWeight.bold,
-                          ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Center(
+          child: Column(
+            children: <Widget>[
+              Column(
+                children: [
+                  if (turnState.number == 6)
+                    // Show winner message when it's turn 6
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Text(
+                        getWinnerMessage(),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                    )
+                  else ...[
+                    // Show normal turn info when not turn 6
+                    Text(
+                      'Turn ${turnState.number}',
+                      style: Theme.of(context).textTheme.headlineLarge,
                     ),
-                  )
-                else ...[
-                  // Show normal turn info when not turn 6
-                  Text(
-                    'Turn ${turnState.number}',
-                    style: Theme.of(context).textTheme.headlineLarge,
-                  ),
-                  Text(
-                    '${turnState.phase == TurnPhase.top ? "Top" : "Bottom"} Phase',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
+                    Text(
+                      '${turnState.phase == TurnPhase.top ? "Top" : "Bottom"} Phase',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ],
                 ],
-              ],
-            ),
-            PointsComponent(),
-            PlayerComponent(
-              topPlayer: true,
-              isPlayerSelected: turnState.phase == TurnPhase.top,
-              leftHeaderText: 'Primary',
-              primaryPoints: pointsState.playerOnePrimary,
-              rightHeaderText: 'Secondary',
-              secondaryPoints: pointsState.playerOneSecondary,
-            ),
-            PlayerComponent(
-              topPlayer: false,
-              isPlayerSelected: turnState.phase == TurnPhase.bottom,
-              leftHeaderText: 'Primary',
-              primaryPoints: pointsState.playerTwoPrimary,
-              rightHeaderText: 'Secondary',
-              secondaryPoints: pointsState.playerTwoSecondary,
-            ),
-          ],
+              ),
+              const SizedBox(height: 16),
+              PointsComponent(),
+              const SizedBox(height: 16),
+              PlayerComponent(
+                topPlayer: true,
+                isPlayerSelected: turnState.phase == TurnPhase.top,
+                leftHeaderText: 'Primary',
+                primaryPoints: pointsState.playerOnePrimary,
+                rightHeaderText: 'Secondary',
+                secondaryPoints: pointsState.playerOneSecondary,
+              ),
+              const SizedBox(height: 16),
+              PlayerComponent(
+                topPlayer: false,
+                isPlayerSelected: turnState.phase == TurnPhase.bottom,
+                leftHeaderText: 'Primary',
+                primaryPoints: pointsState.playerTwoPrimary,
+                rightHeaderText: 'Secondary',
+                secondaryPoints: pointsState.playerTwoSecondary,
+              ),
+            ],
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
