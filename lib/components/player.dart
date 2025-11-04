@@ -67,39 +67,73 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
       width: widget.width,
       height: widget.height,
       decoration: BoxDecoration(
-        color:
-            widget.backgroundColor ??
-            Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(8),
+        color: widget.backgroundColor ?? const Color(0xFF1A1A1A),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: widget.isPlayerSelected
-              ? Colors.blue
-              : Theme.of(context).colorScheme.outline.withOpacity(0.2),
-          width: widget.isPlayerSelected ? 2 : 1,
+              ? const Color(0xFFDC143C)
+              : const Color(0xFF404040),
+          width: widget.isPlayerSelected ? 3 : 1,
         ),
+        boxShadow: widget.isPlayerSelected
+            ? [
+                BoxShadow(
+                  color: const Color(0xFFDC143C).withOpacity(0.3),
+                  blurRadius: 12,
+                  spreadRadius: 2,
+                ),
+              ]
+            : [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.5),
+                  blurRadius: 6,
+                  spreadRadius: 1,
+                ),
+              ],
       ),
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
               color: widget.isPlayerSelected
-                  ? Colors.blue.withOpacity(0.2)
-                  : Colors.grey.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(16),
+                  ? const Color(0xFFDC143C).withOpacity(0.2)
+                  : const Color(0xFF404040).withOpacity(0.3),
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: widget.isPlayerSelected ? Colors.blue : Colors.grey,
+                color: widget.isPlayerSelected
+                    ? const Color(0xFFDC143C)
+                    : const Color(0xFF404040),
                 width: 2,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: widget.isPlayerSelected
+                      ? const Color(0xFFDC143C).withOpacity(0.2)
+                      : Colors.black.withOpacity(0.3),
+                  blurRadius: 8,
+                  spreadRadius: 1,
+                ),
+              ],
             ),
             child: TextField(
               controller: _playerNameController,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: widget.isPlayerSelected
-                    ? Colors.blue[700]
-                    : Colors.grey[700],
+                    ? const Color(0xFFFFD700)
+                    : const Color(0xFFB0B0B0),
                 fontWeight: FontWeight.bold,
+                letterSpacing: 1.2,
+                shadows: widget.isPlayerSelected
+                    ? [
+                        Shadow(
+                          color: const Color(0xFFFFD700).withOpacity(0.5),
+                          blurRadius: 5.0,
+                          offset: const Offset(0, 1),
+                        ),
+                      ]
+                    : null,
               ),
               textAlign: TextAlign.center,
               decoration: const InputDecoration(
@@ -131,10 +165,16 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                     Text(
                       widget.leftHeaderText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color:
-                            widget.textColor ??
-                            Theme.of(context).colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFFFFD700),
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                        shadows: [
+                          Shadow(
+                            color: const Color(0xFFFFD700).withOpacity(0.3),
+                            blurRadius: 3.0,
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -156,8 +196,13 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                   }
                                 }
                               : null,
-                          icon: const Icon(Icons.remove_circle_outline),
-                          iconSize: 20,
+                          icon: Icon(
+                            Icons.remove_circle_outline,
+                            color: widget.isPlayerSelected
+                                ? const Color(0xFFDC143C)
+                                : const Color(0xFF606060),
+                          ),
+                          iconSize: 24,
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -165,12 +210,16 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                             widget.primaryPoints.toString(),
                             style: Theme.of(context).textTheme.headlineLarge
                                 ?.copyWith(
-                                  color:
-                                      widget.textColor ??
-                                      Theme.of(
-                                        context,
-                                      ).colorScheme.onPrimaryContainer,
+                                  color: const Color(0xFFE0E0E0),
                                   fontWeight: FontWeight.bold,
+                                  letterSpacing: 1.0,
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withOpacity(0.7),
+                                      blurRadius: 4.0,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
                                 ),
                             textAlign: TextAlign.center,
                           ),
@@ -189,8 +238,13 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                   }
                                 }
                               : null,
-                          icon: const Icon(Icons.add_circle_outline),
-                          iconSize: 20,
+                          icon: Icon(
+                            Icons.add_circle_outline,
+                            color: widget.isPlayerSelected
+                                ? const Color(0xFFDC143C)
+                                : const Color(0xFF606060),
+                          ),
+                          iconSize: 24,
                         ),
                       ],
                     ),
@@ -199,9 +253,26 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
               ),
               // Divider
               Container(
-                width: 1,
-                height: 60,
-                color: Theme.of(context).colorScheme.outline.withOpacity(0.3),
+                width: 2,
+                height: 70,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      const Color(0xFFDC143C).withOpacity(0.8),
+                      const Color(0xFFFFD700).withOpacity(0.6),
+                      const Color(0xFFDC143C).withOpacity(0.8),
+                    ],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFDC143C).withOpacity(0.3),
+                      blurRadius: 4.0,
+                      spreadRadius: 1.0,
+                    ),
+                  ],
+                ),
               ),
               // Right Column
               Expanded(
@@ -211,10 +282,16 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                     Text(
                       widget.rightHeaderText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color:
-                            widget.textColor ??
-                            Theme.of(context).colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.w500,
+                        color: const Color(0xFFFFD700),
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                        shadows: [
+                          Shadow(
+                            color: const Color(0xFFFFD700).withOpacity(0.3),
+                            blurRadius: 3.0,
+                            offset: const Offset(0, 1),
+                          ),
+                        ],
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -236,8 +313,13 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                   }
                                 }
                               : null,
-                          icon: const Icon(Icons.remove_circle_outline),
-                          iconSize: 20,
+                          icon: Icon(
+                            Icons.remove_circle_outline,
+                            color: widget.isPlayerSelected
+                                ? const Color(0xFFDC143C)
+                                : const Color(0xFF606060),
+                          ),
+                          iconSize: 24,
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -245,12 +327,16 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                             widget.secondaryPoints.toString(),
                             style: Theme.of(context).textTheme.headlineLarge
                                 ?.copyWith(
-                                  color:
-                                      widget.textColor ??
-                                      Theme.of(
-                                        context,
-                                      ).colorScheme.onPrimaryContainer,
+                                  color: const Color(0xFFE0E0E0),
                                   fontWeight: FontWeight.bold,
+                                  letterSpacing: 1.0,
+                                  shadows: [
+                                    Shadow(
+                                      color: Colors.black.withOpacity(0.7),
+                                      blurRadius: 4.0,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
                                 ),
                             textAlign: TextAlign.center,
                           ),
@@ -269,8 +355,13 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                   }
                                 }
                               : null,
-                          icon: const Icon(Icons.add_circle_outline),
-                          iconSize: 20,
+                          icon: Icon(
+                            Icons.add_circle_outline,
+                            color: widget.isPlayerSelected
+                                ? const Color(0xFFDC143C)
+                                : const Color(0xFF606060),
+                          ),
+                          iconSize: 24,
                         ),
                       ],
                     ),

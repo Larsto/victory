@@ -39,8 +39,8 @@ class PlayerNames extends _$PlayerNames {
   @override
   PlayerNamesState build() {
     return const PlayerNamesState(
-      leftPlayerName: 'Player 1',
-      rightPlayerName: 'Player 2',
+      leftPlayerName: 'IMPERIUM',
+      rightPlayerName: 'CHAOS',
     );
   }
 
@@ -54,8 +54,8 @@ class PlayerNames extends _$PlayerNames {
 
   void reset() {
     state = const PlayerNamesState(
-      leftPlayerName: 'Player 1',
-      rightPlayerName: 'Player 2',
+      leftPlayerName: 'IMPERIUM',
+      rightPlayerName: 'CHAOS',
     );
   }
 }

@@ -14,11 +14,47 @@ class VictoryApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Victory App',
+      title: 'Victory Points - Warhammer 40K',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        brightness: Brightness.dark,
+        colorScheme: const ColorScheme.dark(
+          primary: Color(0xFFDC143C), // Crimson red
+          secondary: Color(0xFFFFD700), // Gold
+          surface: Color(0xFF1A1A1A), // Deep black
+          onPrimary: Colors.white,
+          onSecondary: Colors.black,
+          onSurface: Color(0xFFE0E0E0),
+        ),
+        scaffoldBackgroundColor: const Color(0xFF0D0D0D),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF1A1A1A),
+          foregroundColor: Color(0xFFE0E0E0),
+          elevation: 4,
+        ),
+        textTheme: const TextTheme(
+          headlineLarge: TextStyle(
+            color: Color(0xFFDC143C),
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.2,
+          ),
+          headlineMedium: TextStyle(
+            color: Color(0xFFFFD700),
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.1,
+          ),
+          headlineSmall: TextStyle(
+            color: Color(0xFFE0E0E0),
+            fontWeight: FontWeight.w600,
+            letterSpacing: 1.0,
+          ),
+          titleMedium: TextStyle(
+            color: Color(0xFFE0E0E0),
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.8,
+          ),
+        ),
       ),
-      home: const VictoryView(title: 'Victory'),
+      home: const VictoryView(title: 'VICTORY POINTS'),
     );
   }
 }
@@ -50,18 +86,27 @@ class VictoryView extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(title),
+        backgroundColor: const Color(0xFF1A1A1A),
+        title: Text(
+          title,
+          style: const TextStyle(
+            color: Color(0xFFDC143C),
+            fontWeight: FontWeight.bold,
+            letterSpacing: 2.0,
+          ),
+        ),
         actions: [
           IconButton(
             onPressed: () {
               ref.read(turnProvider.notifier).reset();
               ref.read(pointsProvider.notifier).reset();
             },
-            icon: const Icon(Icons.refresh),
-            tooltip: 'Reset Game',
+            icon: const Icon(Icons.refresh, color: Color(0xFFFFD700)),
+            tooltip: 'Purge and Reset',
           ),
         ],
+        elevation: 8,
+        shadowColor: const Color(0xFFDC143C).withOpacity(0.3),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -78,20 +123,48 @@ class VictoryView extends ConsumerWidget {
                         getWinnerMessage(),
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
-                              color: Colors.green,
+                              color: const Color(0xFFFFD700),
                               fontWeight: FontWeight.bold,
+                              shadows: [
+                                Shadow(
+                                  color: const Color(
+                                    0xFFFFD700,
+                                  ).withOpacity(0.5),
+                                  blurRadius: 15.0,
+                                  offset: const Offset(0, 3),
+                                ),
+                              ],
                             ),
                       ),
                     )
                   else ...[
                     // Show normal turn info when not turn 6
                     Text(
-                      'Turn ${turnState.number}',
-                      style: Theme.of(context).textTheme.headlineLarge,
+                      'BATTLE ROUND ${turnState.number}',
+                      style: Theme.of(context).textTheme.headlineLarge
+                          ?.copyWith(
+                            shadows: [
+                              Shadow(
+                                color: const Color(0xFFDC143C).withOpacity(0.5),
+                                blurRadius: 10.0,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
                     ),
                     Text(
-                      '${turnState.phase == TurnPhase.top ? "Top" : "Bottom"} Phase',
-                      style: Theme.of(context).textTheme.headlineSmall,
+                      '${turnState.phase == TurnPhase.top ? "TOP" : "BOTTOM"} PHASE',
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: const Color(0xFFFFD700),
+                            shadows: [
+                              Shadow(
+                                color: const Color(0xFFFFD700).withOpacity(0.3),
+                                blurRadius: 5.0,
+                                offset: const Offset(0, 1),
+                              ),
+                            ],
+                          ),
                     ),
                   ],
                 ],
@@ -102,18 +175,18 @@ class VictoryView extends ConsumerWidget {
               PlayerComponent(
                 topPlayer: true,
                 isPlayerSelected: turnState.phase == TurnPhase.top,
-                leftHeaderText: 'Primary',
+                leftHeaderText: 'PRIMARY',
                 primaryPoints: pointsState.playerOnePrimary,
-                rightHeaderText: 'Secondary',
+                rightHeaderText: 'SECONDARY',
                 secondaryPoints: pointsState.playerOneSecondary,
               ),
               const SizedBox(height: 16),
               PlayerComponent(
                 topPlayer: false,
                 isPlayerSelected: turnState.phase == TurnPhase.bottom,
-                leftHeaderText: 'Primary',
+                leftHeaderText: 'PRIMARY',
                 primaryPoints: pointsState.playerTwoPrimary,
-                rightHeaderText: 'Secondary',
+                rightHeaderText: 'SECONDARY',
                 secondaryPoints: pointsState.playerTwoSecondary,
               ),
             ],
@@ -128,12 +201,24 @@ class VictoryView extends ConsumerWidget {
               }
             : () => ref.read(turnProvider.notifier).togglePhase(),
         tooltip: (turnState.number == 6 && turnState.phase == TurnPhase.top)
-            ? 'Reset Game'
-            : 'Toggle Phase',
+            ? 'Begin New Campaign'
+            : 'Advance Phase',
+        backgroundColor: const Color(0xFFDC143C),
+        foregroundColor: Colors.white,
+        elevation: 8,
         label: Text(
           (turnState.number == 6 && turnState.phase == TurnPhase.top)
               ? 'End Game'
-              : 'Next Turn',
+              : 'ADVANCE',
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 1.2,
+          ),
+        ),
+        icon: Icon(
+          (turnState.number == 6 && turnState.phase == TurnPhase.top)
+              ? Icons.restart_alt
+              : Icons.arrow_forward,
         ),
       ),
     );
