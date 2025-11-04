@@ -6,7 +6,7 @@ part of 'player_names_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$playerNamesHash() => r'33f7e097d2106a22fb63ef356c83bbbeff3d61ef';
+String _$playerNamesHash() => r'50474e4897b4759c6dda187c1d259d60893ef177';
 
 /// See also [PlayerNames].
 @ProviderFor(PlayerNames)

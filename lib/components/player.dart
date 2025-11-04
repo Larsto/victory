@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:victory/components/turnPoints.dart';
 import 'package:victory/providers/player_names_provider.dart';
 import 'package:victory/providers/points_provider.dart';
-import 'package:victory/models/turn_state.dart';
+import 'package:victory/constants/colors.dart';
+import 'package:victory/constants/metrics.dart';
 
 class PlayerComponent extends ConsumerStatefulWidget {
   final String leftHeaderText;
@@ -54,11 +56,12 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
   @override
   Widget build(BuildContext context) {
     final playerNames = ref.watch(playerNamesProvider);
+    final pointsState = ref.watch(pointsProvider);
 
     // Update controller based on player number
     final currentPlayerName = widget.topPlayer
-        ? playerNames.leftPlayerName
-        : playerNames.rightPlayerName;
+        ? playerNames.playerOneName
+        : playerNames.playerTwoName;
 
     if (_playerNameController.text != currentPlayerName) {
       _playerNameController.text = currentPlayerName;
@@ -67,53 +70,60 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
       width: widget.width,
       height: widget.height,
       decoration: BoxDecoration(
-        color: widget.backgroundColor ?? const Color(0xFF1A1A1A),
-        borderRadius: BorderRadius.circular(12),
+        color: widget.backgroundColor ?? AppColors.surface,
+        borderRadius: BorderRadius.circular(AppMetrics.borderRadiusMedium),
         border: Border.all(
           color: widget.isPlayerSelected
-              ? const Color(0xFFDC143C)
-              : const Color(0xFF404040),
-          width: widget.isPlayerSelected ? 3 : 1,
+              ? AppColors.borderActive
+              : AppColors.borderInactive,
+          width: widget.isPlayerSelected
+              ? AppMetrics.borderWidthThick
+              : AppMetrics.borderWidthThin,
         ),
         boxShadow: widget.isPlayerSelected
             ? [
                 BoxShadow(
-                  color: const Color(0xFFDC143C).withOpacity(0.3),
-                  blurRadius: 12,
-                  spreadRadius: 2,
+                  color: AppColors.overlayMedium,
+                  blurRadius: AppMetrics.blurRadiusXXLarge,
+                  spreadRadius: AppMetrics.spreadRadiusMedium,
                 ),
               ]
             : [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.5),
-                  blurRadius: 6,
-                  spreadRadius: 1,
+                  color: AppColors.shadowMedium,
+                  blurRadius: AppMetrics.elevationMedium,
+                  spreadRadius: AppMetrics.spreadRadiusSmall,
                 ),
               ],
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppMetrics.paddingLarge),
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppMetrics.paddingMedium,
+              vertical: AppMetrics.paddingSmall,
+            ),
             decoration: BoxDecoration(
               color: widget.isPlayerSelected
-                  ? const Color(0xFFDC143C).withOpacity(0.2)
-                  : const Color(0xFF404040).withOpacity(0.3),
-              borderRadius: BorderRadius.circular(20),
+                  ? AppColors.overlayLight
+                  : AppColors.grayOverlayMedium,
+              borderRadius: BorderRadius.circular(
+                AppMetrics.borderRadiusXLarge,
+              ),
               border: Border.all(
                 color: widget.isPlayerSelected
-                    ? const Color(0xFFDC143C)
-                    : const Color(0xFF404040),
-                width: 2,
+                    ? AppColors.borderActive
+                    : AppColors.borderInactive,
+                width: AppMetrics.borderWidthMedium,
               ),
               boxShadow: [
                 BoxShadow(
                   color: widget.isPlayerSelected
-                      ? const Color(0xFFDC143C).withOpacity(0.2)
-                      : Colors.black.withOpacity(0.3),
-                  blurRadius: 8,
-                  spreadRadius: 1,
+                      ? AppColors.overlayLight
+                      : AppColors.shadowLight,
+                  blurRadius: AppMetrics.blurRadiusXLarge,
+                  spreadRadius: AppMetrics.spreadRadiusSmall,
                 ),
               ],
             ),
@@ -121,16 +131,16 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
               controller: _playerNameController,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: widget.isPlayerSelected
-                    ? const Color(0xFFFFD700)
-                    : const Color(0xFFB0B0B0),
+                    ? AppColors.textSecondary
+                    : AppColors.textMuted,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
+                letterSpacing: AppMetrics.letterSpacingXLoose,
                 shadows: widget.isPlayerSelected
                     ? [
                         Shadow(
-                          color: const Color(0xFFFFD700).withOpacity(0.5),
-                          blurRadius: 5.0,
-                          offset: const Offset(0, 1),
+                          color: AppColors.overlayMedium,
+                          blurRadius: AppMetrics.blurRadiusLarge,
+                          offset: const Offset(0, AppMetrics.offsetSmall),
                         ),
                       ]
                     : null,
@@ -154,7 +164,7 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
               },
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppMetrics.spacingSmall),
           Row(
             children: [
               // Left Column
@@ -165,20 +175,44 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                     Text(
                       widget.leftHeaderText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: const Color(0xFFFFD700),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
+                        letterSpacing: AppMetrics.letterSpacingXXLoose,
                         shadows: [
                           Shadow(
-                            color: const Color(0xFFFFD700).withOpacity(0.3),
-                            blurRadius: 3.0,
-                            offset: const Offset(0, 1),
+                            color: AppColors.grayOverlayLight,
+                            blurRadius: AppMetrics.blurRadiusSmall,
+                            offset: const Offset(0, AppMetrics.offsetSmall),
                           ),
                         ],
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 8),
+                    TurnPointsComponent(
+                      turn1: 'T1',
+                      points1: widget.topPlayer
+                          ? pointsState.playerOnePrimaryT1
+                          : pointsState.playerTwoPrimaryT1,
+                      turn2: 'T2',
+                      points2: widget.topPlayer
+                          ? pointsState.playerOnePrimaryT2
+                          : pointsState.playerTwoPrimaryT2,
+                      turn3: 'T3',
+                      points3: widget.topPlayer
+                          ? pointsState.playerOnePrimaryT3
+                          : pointsState.playerTwoPrimaryT3,
+                      turn4: 'T4',
+                      points4: widget.topPlayer
+                          ? pointsState.playerOnePrimaryT4
+                          : pointsState.playerTwoPrimaryT4,
+                      turn5: 'T5',
+                      points5: widget.topPlayer
+                          ? pointsState.playerOnePrimaryT5
+                          : pointsState.playerTwoPrimaryT5,
+                      height: 60,
+                    ),
+
+                    const SizedBox(height: AppMetrics.spacingSmall),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -199,25 +233,30 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                           icon: Icon(
                             Icons.remove_circle_outline,
                             color: widget.isPlayerSelected
-                                ? const Color(0xFFDC143C)
-                                : const Color(0xFF606060),
+                                ? AppColors.iconActive
+                                : AppColors.iconInactive,
                           ),
-                          iconSize: 24,
+                          iconSize: AppMetrics.iconSizeMedium,
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppMetrics.spacingSmall,
+                          ),
                           child: Text(
                             widget.primaryPoints.toString(),
                             style: Theme.of(context).textTheme.headlineLarge
                                 ?.copyWith(
-                                  color: const Color(0xFFE0E0E0),
+                                  color: AppColors.textPrimary,
                                   fontWeight: FontWeight.bold,
-                                  letterSpacing: 1.0,
+                                  letterSpacing: AppMetrics.letterSpacingNormal,
                                   shadows: [
                                     Shadow(
-                                      color: Colors.black.withOpacity(0.7),
-                                      blurRadius: 4.0,
-                                      offset: const Offset(0, 2),
+                                      color: AppColors.shadowHeavy,
+                                      blurRadius: AppMetrics.blurRadiusMedium,
+                                      offset: const Offset(
+                                        0,
+                                        AppMetrics.offsetMedium,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -241,10 +280,10 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                           icon: Icon(
                             Icons.add_circle_outline,
                             color: widget.isPlayerSelected
-                                ? const Color(0xFFDC143C)
-                                : const Color(0xFF606060),
+                                ? AppColors.iconActive
+                                : AppColors.iconInactive,
                           ),
-                          iconSize: 24,
+                          iconSize: AppMetrics.iconSizeMedium,
                         ),
                       ],
                     ),
@@ -253,23 +292,23 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
               ),
               // Divider
               Container(
-                width: 2,
-                height: 70,
+                width: AppMetrics.dividerWidth,
+                height: AppMetrics.dividerHeight,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      const Color(0xFFDC143C).withOpacity(0.8),
-                      const Color(0xFFFFD700).withOpacity(0.6),
-                      const Color(0xFFDC143C).withOpacity(0.8),
+                      AppColors.textMuted.withOpacity(0.8),
+                      AppColors.textSecondary.withOpacity(0.6),
+                      AppColors.textMuted.withOpacity(0.8),
                     ],
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFDC143C).withOpacity(0.3),
-                      blurRadius: 4.0,
-                      spreadRadius: 1.0,
+                      color: AppColors.grayOverlayMedium,
+                      blurRadius: AppMetrics.blurRadiusMedium,
+                      spreadRadius: AppMetrics.spreadRadiusSmall,
                     ),
                   ],
                 ),
@@ -282,20 +321,43 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                     Text(
                       widget.rightHeaderText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: const Color(0xFFFFD700),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
+                        letterSpacing: AppMetrics.letterSpacingXXLoose,
                         shadows: [
                           Shadow(
-                            color: const Color(0xFFFFD700).withOpacity(0.3),
-                            blurRadius: 3.0,
-                            offset: const Offset(0, 1),
+                            color: AppColors.grayOverlayLight,
+                            blurRadius: AppMetrics.blurRadiusSmall,
+                            offset: const Offset(0, AppMetrics.offsetSmall),
                           ),
                         ],
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 8),
+                    TurnPointsComponent(
+                      turn1: 'T1',
+                      points1: widget.topPlayer
+                          ? pointsState.playerOneSecondaryT1
+                          : pointsState.playerTwoSecondaryT1,
+                      turn2: 'T2',
+                      points2: widget.topPlayer
+                          ? pointsState.playerOneSecondaryT2
+                          : pointsState.playerTwoSecondaryT2,
+                      turn3: 'T3',
+                      points3: widget.topPlayer
+                          ? pointsState.playerOneSecondaryT3
+                          : pointsState.playerTwoSecondaryT3,
+                      turn4: 'T4',
+                      points4: widget.topPlayer
+                          ? pointsState.playerOneSecondaryT4
+                          : pointsState.playerTwoSecondaryT4,
+                      turn5: 'T5',
+                      points5: widget.topPlayer
+                          ? pointsState.playerOneSecondaryT5
+                          : pointsState.playerTwoSecondaryT5,
+                      height: 60,
+                    ),
+                    const SizedBox(height: AppMetrics.spacingSmall),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -316,25 +378,30 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                           icon: Icon(
                             Icons.remove_circle_outline,
                             color: widget.isPlayerSelected
-                                ? const Color(0xFFDC143C)
-                                : const Color(0xFF606060),
+                                ? AppColors.iconActive
+                                : AppColors.iconInactive,
                           ),
-                          iconSize: 24,
+                          iconSize: AppMetrics.iconSizeMedium,
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppMetrics.spacingSmall,
+                          ),
                           child: Text(
                             widget.secondaryPoints.toString(),
                             style: Theme.of(context).textTheme.headlineLarge
                                 ?.copyWith(
-                                  color: const Color(0xFFE0E0E0),
+                                  color: AppColors.textPrimary,
                                   fontWeight: FontWeight.bold,
-                                  letterSpacing: 1.0,
+                                  letterSpacing: AppMetrics.letterSpacingNormal,
                                   shadows: [
                                     Shadow(
-                                      color: Colors.black.withOpacity(0.7),
-                                      blurRadius: 4.0,
-                                      offset: const Offset(0, 2),
+                                      color: AppColors.shadowHeavy,
+                                      blurRadius: AppMetrics.blurRadiusMedium,
+                                      offset: const Offset(
+                                        0,
+                                        AppMetrics.offsetMedium,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -358,10 +425,10 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                           icon: Icon(
                             Icons.add_circle_outline,
                             color: widget.isPlayerSelected
-                                ? const Color(0xFFDC143C)
-                                : const Color(0xFF606060),
+                                ? AppColors.iconActive
+                                : AppColors.iconInactive,
                           ),
-                          iconSize: 24,
+                          iconSize: AppMetrics.iconSizeMedium,
                         ),
                       ],
                     ),

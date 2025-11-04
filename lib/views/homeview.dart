@@ -6,6 +6,8 @@ import 'package:victory/providers/points_provider.dart';
 import 'package:victory/providers/turn_provider.dart';
 import 'package:victory/providers/player_names_provider.dart';
 import 'package:victory/models/turn_state.dart';
+import 'package:victory/constants/colors.dart';
+import 'package:victory/constants/metrics.dart';
 
 class VictoryApp extends StatelessWidget {
   const VictoryApp({super.key});
@@ -18,39 +20,39 @@ class VictoryApp extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFFDC143C), // Crimson red
-          secondary: Color(0xFFFFD700), // Gold
-          surface: Color(0xFF1A1A1A), // Deep black
-          onPrimary: Colors.white,
-          onSecondary: Colors.black,
-          onSurface: Color(0xFFE0E0E0),
+          primary: AppColors.primary,
+          secondary: AppColors.secondary,
+          surface: AppColors.surface,
+          onPrimary: AppColors.white,
+          onSecondary: AppColors.black,
+          onSurface: AppColors.textPrimary,
         ),
-        scaffoldBackgroundColor: const Color(0xFF0D0D0D),
+        scaffoldBackgroundColor: AppColors.backgroundDark,
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF1A1A1A),
-          foregroundColor: Color(0xFFE0E0E0),
-          elevation: 4,
+          backgroundColor: AppColors.surface,
+          foregroundColor: AppColors.textPrimary,
+          elevation: AppMetrics.elevationLow,
         ),
         textTheme: const TextTheme(
           headlineLarge: TextStyle(
-            color: Color(0xFFDC143C),
+            color: AppColors.primary,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
+            letterSpacing: AppMetrics.letterSpacingXLoose,
           ),
           headlineMedium: TextStyle(
-            color: Color(0xFFFFD700),
+            color: AppColors.secondary,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.1,
+            letterSpacing: AppMetrics.letterSpacingLoose,
           ),
           headlineSmall: TextStyle(
-            color: Color(0xFFE0E0E0),
+            color: AppColors.textPrimary,
             fontWeight: FontWeight.w600,
-            letterSpacing: 1.0,
+            letterSpacing: AppMetrics.letterSpacingNormal,
           ),
           titleMedium: TextStyle(
-            color: Color(0xFFE0E0E0),
+            color: AppColors.textPrimary,
             fontWeight: FontWeight.w500,
-            letterSpacing: 0.8,
+            letterSpacing: AppMetrics.letterSpacingTight,
           ),
         ),
       ),
@@ -72,11 +74,12 @@ class VictoryView extends ConsumerWidget {
 
     // Determine winner when game is over
     String getWinnerMessage() {
-      if (turnState.number == 6 && turnState.phase == TurnPhase.top) {
+      if (turnState.number == AppMetrics.maxTurns &&
+          turnState.phase == TurnPhase.top) {
         if (pointsState.playerOnePoints > pointsState.playerTwoPoints) {
-          return '${playerNamesState.leftPlayerName} is Victorious!';
+          return '${playerNamesState.playerOneName} is Victorious!';
         } else if (pointsState.playerTwoPoints > pointsState.playerOnePoints) {
-          return '${playerNamesState.rightPlayerName} is Victorious!';
+          return '${playerNamesState.playerTwoName} is Victorious!';
         } else {
           return 'It\'s a Tie!';
         }
@@ -86,13 +89,13 @@ class VictoryView extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1A1A1A),
+        backgroundColor: AppColors.surface,
         title: Text(
           title,
           style: const TextStyle(
-            color: Color(0xFFDC143C),
+            color: AppColors.textMuted,
             fontWeight: FontWeight.bold,
-            letterSpacing: 2.0,
+            letterSpacing: AppMetrics.letterSpacingHuge,
           ),
         ),
         actions: [
@@ -101,37 +104,38 @@ class VictoryView extends ConsumerWidget {
               ref.read(turnProvider.notifier).reset();
               ref.read(pointsProvider.notifier).reset();
             },
-            icon: const Icon(Icons.refresh, color: Color(0xFFFFD700)),
+            icon: const Icon(Icons.refresh, color: AppColors.secondary),
             tooltip: 'Purge and Reset',
           ),
         ],
-        elevation: 8,
-        shadowColor: const Color(0xFFDC143C).withOpacity(0.3),
+        elevation: AppMetrics.elevationHigh,
+        shadowColor: AppColors.grayOverlayMedium,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(AppMetrics.paddingLarge),
         child: Center(
           child: Column(
             children: <Widget>[
               Column(
                 children: [
-                  if (turnState.number == 6)
+                  if (turnState.number == AppMetrics.maxTurns)
                     // Show winner message when it's turn 6
                     Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: const EdgeInsets.all(AppMetrics.paddingLarge),
                       child: Text(
                         getWinnerMessage(),
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
-                              color: const Color(0xFFFFD700),
+                              color: AppColors.secondary,
                               fontWeight: FontWeight.bold,
                               shadows: [
                                 Shadow(
-                                  color: const Color(
-                                    0xFFFFD700,
-                                  ).withOpacity(0.5),
-                                  blurRadius: 15.0,
-                                  offset: const Offset(0, 3),
+                                  color: AppColors.overlayMedium,
+                                  blurRadius: AppMetrics.blurRadiusHuge,
+                                  offset: const Offset(
+                                    0,
+                                    AppMetrics.offsetLarge,
+                                  ),
                                 ),
                               ],
                             ),
@@ -145,9 +149,12 @@ class VictoryView extends ConsumerWidget {
                           ?.copyWith(
                             shadows: [
                               Shadow(
-                                color: const Color(0xFFDC143C).withOpacity(0.5),
-                                blurRadius: 10.0,
-                                offset: const Offset(0, 2),
+                                color: AppColors.grayOverlayMedium,
+                                blurRadius: AppMetrics.blurRadiusXXLarge,
+                                offset: const Offset(
+                                  0,
+                                  AppMetrics.offsetMedium,
+                                ),
                               ),
                             ],
                           ),
@@ -156,12 +163,12 @@ class VictoryView extends ConsumerWidget {
                       '${turnState.phase == TurnPhase.top ? "TOP" : "BOTTOM"} PHASE',
                       style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(
-                            color: const Color(0xFFFFD700),
+                            color: AppColors.secondary,
                             shadows: [
                               Shadow(
-                                color: const Color(0xFFFFD700).withOpacity(0.3),
-                                blurRadius: 5.0,
-                                offset: const Offset(0, 1),
+                                color: AppColors.grayOverlayLight,
+                                blurRadius: AppMetrics.blurRadiusLarge,
+                                offset: const Offset(0, AppMetrics.offsetSmall),
                               ),
                             ],
                           ),
@@ -169,21 +176,25 @@ class VictoryView extends ConsumerWidget {
                   ],
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppMetrics.spacingLarge),
               PointsComponent(),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppMetrics.spacingLarge),
               PlayerComponent(
                 topPlayer: true,
-                isPlayerSelected: turnState.phase == TurnPhase.top,
+                isPlayerSelected:
+                    turnState.number < AppMetrics.maxTurns &&
+                    turnState.phase == TurnPhase.top,
                 leftHeaderText: 'PRIMARY',
                 primaryPoints: pointsState.playerOnePrimary,
                 rightHeaderText: 'SECONDARY',
                 secondaryPoints: pointsState.playerOneSecondary,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppMetrics.spacingLarge),
               PlayerComponent(
                 topPlayer: false,
-                isPlayerSelected: turnState.phase == TurnPhase.bottom,
+                isPlayerSelected:
+                    turnState.number < AppMetrics.maxTurns &&
+                    turnState.phase == TurnPhase.bottom,
                 leftHeaderText: 'PRIMARY',
                 primaryPoints: pointsState.playerTwoPrimary,
                 rightHeaderText: 'SECONDARY',
@@ -194,29 +205,38 @@ class VictoryView extends ConsumerWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: (turnState.number == 6 && turnState.phase == TurnPhase.top)
+        onPressed:
+            (turnState.number == AppMetrics.maxTurns &&
+                turnState.phase == TurnPhase.top)
             ? () {
                 ref.read(turnProvider.notifier).reset();
                 ref.read(pointsProvider.notifier).reset();
               }
-            : () => ref.read(turnProvider.notifier).togglePhase(),
-        tooltip: (turnState.number == 6 && turnState.phase == TurnPhase.top)
+            : () {
+                ref.read(pointsProvider.notifier).clearMainPoints();
+                ref.read(turnProvider.notifier).togglePhase();
+              },
+        tooltip:
+            (turnState.number == AppMetrics.maxTurns &&
+                turnState.phase == TurnPhase.top)
             ? 'Begin New Campaign'
             : 'Advance Phase',
-        backgroundColor: const Color(0xFFDC143C),
-        foregroundColor: Colors.white,
-        elevation: 8,
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.white,
+        elevation: AppMetrics.elevationHigh,
         label: Text(
-          (turnState.number == 6 && turnState.phase == TurnPhase.top)
-              ? 'End Game'
-              : 'ADVANCE',
+          (turnState.number == AppMetrics.maxTurns &&
+                  turnState.phase == TurnPhase.top)
+              ? 'END GAME'
+              : 'NEXT TURN',
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
+            letterSpacing: AppMetrics.letterSpacingXLoose,
           ),
         ),
         icon: Icon(
-          (turnState.number == 6 && turnState.phase == TurnPhase.top)
+          (turnState.number == AppMetrics.maxTurns &&
+                  turnState.phase == TurnPhase.top)
               ? Icons.restart_alt
               : Icons.arrow_forward,
         ),

@@ -3,18 +3,18 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'player_names_provider.g.dart';
 
 class PlayerNamesState {
-  final String leftPlayerName;
-  final String rightPlayerName;
+  final String playerOneName;
+  final String playerTwoName;
 
   const PlayerNamesState({
-    required this.leftPlayerName,
-    required this.rightPlayerName,
+    required this.playerOneName,
+    required this.playerTwoName,
   });
 
-  PlayerNamesState copyWith({String? leftPlayerName, String? rightPlayerName}) {
+  PlayerNamesState copyWith({String? playerOneName, String? playerTwoName}) {
     return PlayerNamesState(
-      leftPlayerName: leftPlayerName ?? this.leftPlayerName,
-      rightPlayerName: rightPlayerName ?? this.rightPlayerName,
+      playerOneName: playerOneName ?? this.playerOneName,
+      playerTwoName: playerTwoName ?? this.playerTwoName,
     );
   }
 
@@ -23,15 +23,15 @@ class PlayerNamesState {
       identical(this, other) ||
       other is PlayerNamesState &&
           runtimeType == other.runtimeType &&
-          leftPlayerName == other.leftPlayerName &&
-          rightPlayerName == other.rightPlayerName;
+          playerOneName == other.playerOneName &&
+          playerTwoName == other.playerTwoName;
 
   @override
-  int get hashCode => leftPlayerName.hashCode ^ rightPlayerName.hashCode;
+  int get hashCode => playerOneName.hashCode ^ playerTwoName.hashCode;
 
   @override
   String toString() =>
-      'PlayerNamesState(leftPlayerName: $leftPlayerName, rightPlayerName: $rightPlayerName)';
+      'PlayerNamesState(playerOneName: $playerOneName, playerTwoName: $playerTwoName)';
 }
 
 @riverpod
@@ -39,23 +39,23 @@ class PlayerNames extends _$PlayerNames {
   @override
   PlayerNamesState build() {
     return const PlayerNamesState(
-      leftPlayerName: 'IMPERIUM',
-      rightPlayerName: 'CHAOS',
+      playerOneName: 'Player One',
+      playerTwoName: 'Player Two',
     );
   }
 
   void updateLeftPlayerName(String name) {
-    state = state.copyWith(leftPlayerName: name);
+    state = state.copyWith(playerOneName: name);
   }
 
   void updateRightPlayerName(String name) {
-    state = state.copyWith(rightPlayerName: name);
+    state = state.copyWith(playerTwoName: name);
   }
 
   void reset() {
     state = const PlayerNamesState(
-      leftPlayerName: 'IMPERIUM',
-      rightPlayerName: 'CHAOS',
+      playerOneName: 'Player One',
+      playerTwoName: 'Player Two',
     );
   }
 }

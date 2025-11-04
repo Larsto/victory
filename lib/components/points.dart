@@ -45,11 +45,11 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
     final pointsState = ref.watch(pointsProvider);
 
     // Update controllers when provider state changes
-    if (leftTopController.text != playerNames.leftPlayerName) {
-      leftTopController.text = playerNames.leftPlayerName;
+    if (leftTopController.text != playerNames.playerOneName) {
+      leftTopController.text = playerNames.playerOneName;
     }
-    if (rightTopController.text != playerNames.rightPlayerName) {
-      rightTopController.text = playerNames.rightPlayerName;
+    if (rightTopController.text != playerNames.playerTwoName) {
+      rightTopController.text = playerNames.playerTwoName;
     }
     return Container(
       decoration: BoxDecoration(
@@ -71,7 +71,7 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  playerNames.leftPlayerName,
+                  playerNames.playerOneName,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color:
                         widget.textColor ??
@@ -111,7 +111,7 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  playerNames.rightPlayerName,
+                  playerNames.playerTwoName,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color:
                         widget.textColor ??

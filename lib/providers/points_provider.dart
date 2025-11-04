@@ -1,4 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:victory/providers/turn_provider.dart';
 
 part 'points_provider.g.dart';
 
@@ -55,9 +56,29 @@ class PointsState {
     required this.playerTwoSecondaryT5,
   });
 
-  // Computed properties that combine primary and secondary points
-  int get playerOnePoints => playerOnePrimary + playerOneSecondary;
-  int get playerTwoPoints => playerTwoPrimary + playerTwoSecondary;
+  // Computed properties that combine all turn-specific points for total game score
+  int get playerOnePoints =>
+      playerOnePrimaryT1 +
+      playerOnePrimaryT2 +
+      playerOnePrimaryT3 +
+      playerOnePrimaryT4 +
+      playerOnePrimaryT5 +
+      playerOneSecondaryT1 +
+      playerOneSecondaryT2 +
+      playerOneSecondaryT3 +
+      playerOneSecondaryT4 +
+      playerOneSecondaryT5;
+  int get playerTwoPoints =>
+      playerTwoPrimaryT1 +
+      playerTwoPrimaryT2 +
+      playerTwoPrimaryT3 +
+      playerTwoPrimaryT4 +
+      playerTwoPrimaryT5 +
+      playerTwoSecondaryT1 +
+      playerTwoSecondaryT2 +
+      playerTwoSecondaryT3 +
+      playerTwoSecondaryT4 +
+      playerTwoSecondaryT5;
 
   PointsState copyWith({
     int? playerOnePrimary,
@@ -170,7 +191,7 @@ class PointsState {
       'PointsState(playerOnePoints: $playerOnePoints, playerTwoPoints: $playerTwoPoints, playerOnePrimary: $playerOnePrimary, playerOneSecondary: $playerOneSecondary, playerTwoPrimary: $playerTwoPrimary, playerTwoSecondary: $playerTwoSecondary)';
 }
 
-@riverpod
+@Riverpod(keepAlive: true)
 class Points extends _$Points {
   @override
   PointsState build() {
@@ -212,21 +233,127 @@ class Points extends _$Points {
   }
 
   void incrementPlayerOnePrimary([int amount = 1]) {
-    state = state.copyWith(playerOnePrimary: state.playerOnePrimary + amount);
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+
+    state = state.copyWith(
+      playerOnePrimary: state.playerOnePrimary + amount,
+      playerOnePrimaryT1: currentTurn == 1
+          ? state.playerOnePrimaryT1 + amount
+          : state.playerOnePrimaryT1,
+      playerOnePrimaryT2: currentTurn == 2
+          ? state.playerOnePrimaryT2 + amount
+          : state.playerOnePrimaryT2,
+      playerOnePrimaryT3: currentTurn == 3
+          ? state.playerOnePrimaryT3 + amount
+          : state.playerOnePrimaryT3,
+      playerOnePrimaryT4: currentTurn == 4
+          ? state.playerOnePrimaryT4 + amount
+          : state.playerOnePrimaryT4,
+      playerOnePrimaryT5: currentTurn == 5
+          ? state.playerOnePrimaryT5 + amount
+          : state.playerOnePrimaryT5,
+    );
   }
 
   void incrementPlayerTwoPrimary([int amount = 1]) {
-    state = state.copyWith(playerTwoPrimary: state.playerTwoPrimary + amount);
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+
+    state = state.copyWith(
+      playerTwoPrimary: state.playerTwoPrimary + amount,
+      playerTwoPrimaryT1: currentTurn == 1
+          ? state.playerTwoPrimaryT1 + amount
+          : state.playerTwoPrimaryT1,
+      playerTwoPrimaryT2: currentTurn == 2
+          ? state.playerTwoPrimaryT2 + amount
+          : state.playerTwoPrimaryT2,
+      playerTwoPrimaryT3: currentTurn == 3
+          ? state.playerTwoPrimaryT3 + amount
+          : state.playerTwoPrimaryT3,
+      playerTwoPrimaryT4: currentTurn == 4
+          ? state.playerTwoPrimaryT4 + amount
+          : state.playerTwoPrimaryT4,
+      playerTwoPrimaryT5: currentTurn == 5
+          ? state.playerTwoPrimaryT5 + amount
+          : state.playerTwoPrimaryT5,
+    );
   }
 
   void decrementPlayerOnePrimary([int amount = 1]) {
-    final newPoints = state.playerOnePrimary - amount;
-    state = state.copyWith(playerOnePrimary: newPoints < 0 ? 0 : newPoints);
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+    final newPrimaryPoints = state.playerOnePrimary - amount;
+    final newTurnPoints =
+        (currentTurn == 1
+            ? state.playerOnePrimaryT1
+            : currentTurn == 2
+            ? state.playerOnePrimaryT2
+            : currentTurn == 3
+            ? state.playerOnePrimaryT3
+            : currentTurn == 4
+            ? state.playerOnePrimaryT4
+            : currentTurn == 5
+            ? state.playerOnePrimaryT5
+            : 0) -
+        amount;
+
+    state = state.copyWith(
+      playerOnePrimary: newPrimaryPoints < 0 ? 0 : newPrimaryPoints,
+      playerOnePrimaryT1: currentTurn == 1
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOnePrimaryT1,
+      playerOnePrimaryT2: currentTurn == 2
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOnePrimaryT2,
+      playerOnePrimaryT3: currentTurn == 3
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOnePrimaryT3,
+      playerOnePrimaryT4: currentTurn == 4
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOnePrimaryT4,
+      playerOnePrimaryT5: currentTurn == 5
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOnePrimaryT5,
+    );
   }
 
   void decrementPlayerTwoPrimary([int amount = 1]) {
-    final newPoints = state.playerTwoPrimary - amount;
-    state = state.copyWith(playerTwoPrimary: newPoints < 0 ? 0 : newPoints);
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+    final newPrimaryPoints = state.playerTwoPrimary - amount;
+    final newTurnPoints =
+        (currentTurn == 1
+            ? state.playerTwoPrimaryT1
+            : currentTurn == 2
+            ? state.playerTwoPrimaryT2
+            : currentTurn == 3
+            ? state.playerTwoPrimaryT3
+            : currentTurn == 4
+            ? state.playerTwoPrimaryT4
+            : currentTurn == 5
+            ? state.playerTwoPrimaryT5
+            : 0) -
+        amount;
+
+    state = state.copyWith(
+      playerTwoPrimary: newPrimaryPoints < 0 ? 0 : newPrimaryPoints,
+      playerTwoPrimaryT1: currentTurn == 1
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoPrimaryT1,
+      playerTwoPrimaryT2: currentTurn == 2
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoPrimaryT2,
+      playerTwoPrimaryT3: currentTurn == 3
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoPrimaryT3,
+      playerTwoPrimaryT4: currentTurn == 4
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoPrimaryT4,
+      playerTwoPrimaryT5: currentTurn == 5
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoPrimaryT5,
+    );
   }
 
   // Secondary points methods
@@ -239,25 +366,136 @@ class Points extends _$Points {
   }
 
   void incrementPlayerOneSecondary([int amount = 1]) {
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+
     state = state.copyWith(
       playerOneSecondary: state.playerOneSecondary + amount,
+      playerOneSecondaryT1: currentTurn == 1
+          ? state.playerOneSecondaryT1 + amount
+          : state.playerOneSecondaryT1,
+      playerOneSecondaryT2: currentTurn == 2
+          ? state.playerOneSecondaryT2 + amount
+          : state.playerOneSecondaryT2,
+      playerOneSecondaryT3: currentTurn == 3
+          ? state.playerOneSecondaryT3 + amount
+          : state.playerOneSecondaryT3,
+      playerOneSecondaryT4: currentTurn == 4
+          ? state.playerOneSecondaryT4 + amount
+          : state.playerOneSecondaryT4,
+      playerOneSecondaryT5: currentTurn == 5
+          ? state.playerOneSecondaryT5 + amount
+          : state.playerOneSecondaryT5,
     );
   }
 
   void incrementPlayerTwoSecondary([int amount = 1]) {
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+
     state = state.copyWith(
       playerTwoSecondary: state.playerTwoSecondary + amount,
+      playerTwoSecondaryT1: currentTurn == 1
+          ? state.playerTwoSecondaryT1 + amount
+          : state.playerTwoSecondaryT1,
+      playerTwoSecondaryT2: currentTurn == 2
+          ? state.playerTwoSecondaryT2 + amount
+          : state.playerTwoSecondaryT2,
+      playerTwoSecondaryT3: currentTurn == 3
+          ? state.playerTwoSecondaryT3 + amount
+          : state.playerTwoSecondaryT3,
+      playerTwoSecondaryT4: currentTurn == 4
+          ? state.playerTwoSecondaryT4 + amount
+          : state.playerTwoSecondaryT4,
+      playerTwoSecondaryT5: currentTurn == 5
+          ? state.playerTwoSecondaryT5 + amount
+          : state.playerTwoSecondaryT5,
     );
   }
 
   void decrementPlayerOneSecondary([int amount = 1]) {
-    final newPoints = state.playerOneSecondary - amount;
-    state = state.copyWith(playerOneSecondary: newPoints < 0 ? 0 : newPoints);
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+    final newSecondaryPoints = state.playerOneSecondary - amount;
+    final newTurnPoints =
+        (currentTurn == 1
+            ? state.playerOneSecondaryT1
+            : currentTurn == 2
+            ? state.playerOneSecondaryT2
+            : currentTurn == 3
+            ? state.playerOneSecondaryT3
+            : currentTurn == 4
+            ? state.playerOneSecondaryT4
+            : currentTurn == 5
+            ? state.playerOneSecondaryT5
+            : 0) -
+        amount;
+
+    state = state.copyWith(
+      playerOneSecondary: newSecondaryPoints < 0 ? 0 : newSecondaryPoints,
+      playerOneSecondaryT1: currentTurn == 1
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOneSecondaryT1,
+      playerOneSecondaryT2: currentTurn == 2
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOneSecondaryT2,
+      playerOneSecondaryT3: currentTurn == 3
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOneSecondaryT3,
+      playerOneSecondaryT4: currentTurn == 4
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOneSecondaryT4,
+      playerOneSecondaryT5: currentTurn == 5
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerOneSecondaryT5,
+    );
   }
 
   void decrementPlayerTwoSecondary([int amount = 1]) {
-    final newPoints = state.playerTwoSecondary - amount;
-    state = state.copyWith(playerTwoSecondary: newPoints < 0 ? 0 : newPoints);
+    final turnState = ref.read(turnProvider);
+    final currentTurn = turnState.number;
+    final newSecondaryPoints = state.playerTwoSecondary - amount;
+    final newTurnPoints =
+        (currentTurn == 1
+            ? state.playerTwoSecondaryT1
+            : currentTurn == 2
+            ? state.playerTwoSecondaryT2
+            : currentTurn == 3
+            ? state.playerTwoSecondaryT3
+            : currentTurn == 4
+            ? state.playerTwoSecondaryT4
+            : currentTurn == 5
+            ? state.playerTwoSecondaryT5
+            : 0) -
+        amount;
+
+    state = state.copyWith(
+      playerTwoSecondary: newSecondaryPoints < 0 ? 0 : newSecondaryPoints,
+      playerTwoSecondaryT1: currentTurn == 1
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoSecondaryT1,
+      playerTwoSecondaryT2: currentTurn == 2
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoSecondaryT2,
+      playerTwoSecondaryT3: currentTurn == 3
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoSecondaryT3,
+      playerTwoSecondaryT4: currentTurn == 4
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoSecondaryT4,
+      playerTwoSecondaryT5: currentTurn == 5
+          ? (newTurnPoints < 0 ? 0 : newTurnPoints)
+          : state.playerTwoSecondaryT5,
+    );
+  }
+
+  void clearMainPoints() {
+    state = state.copyWith(
+      playerOnePrimary: 0,
+      playerOneSecondary: 0,
+      playerTwoPrimary: 0,
+      playerTwoSecondary: 0,
+    );
   }
 
   void reset() {
