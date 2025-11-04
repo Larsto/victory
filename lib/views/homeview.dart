@@ -77,11 +77,11 @@ class VictoryView extends ConsumerWidget {
       if (turnState.number == AppMetrics.maxTurns &&
           turnState.phase == TurnPhase.top) {
         if (pointsState.playerOnePoints > pointsState.playerTwoPoints) {
-          return '${playerNamesState.playerOneName} is Victorious!';
+          return '${playerNamesState.playerOneName} is VICTORIOUS!';
         } else if (pointsState.playerTwoPoints > pointsState.playerOnePoints) {
-          return '${playerNamesState.playerTwoName} is Victorious!';
+          return '${playerNamesState.playerTwoName} is VICTORIOUS!';
         } else {
-          return 'It\'s a Tie!';
+          return 'HONORABLE TIE!';
         }
       }
       return '';
@@ -124,17 +124,20 @@ class VictoryView extends ConsumerWidget {
                       padding: const EdgeInsets.all(AppMetrics.paddingLarge),
                       child: Text(
                         getWinnerMessage(),
-                        style: Theme.of(context).textTheme.headlineMedium
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineLarge
                             ?.copyWith(
-                              color: AppColors.secondary,
+                              color: Colors.red,
+                              fontSize: 32,
                               fontWeight: FontWeight.bold,
+                              letterSpacing: AppMetrics.letterSpacingLoose,
                               shadows: [
                                 Shadow(
                                   color: AppColors.overlayMedium,
-                                  blurRadius: AppMetrics.blurRadiusHuge,
+                                  blurRadius: AppMetrics.blurRadiusLarge,
                                   offset: const Offset(
                                     0,
-                                    AppMetrics.offsetLarge,
+                                    AppMetrics.offsetMedium,
                                   ),
                                 ),
                               ],
@@ -143,21 +146,45 @@ class VictoryView extends ConsumerWidget {
                     )
                   else ...[
                     // Show normal turn info when not turn 6
-                    Text(
-                      'BATTLE ROUND ${turnState.number}',
-                      style: Theme.of(context).textTheme.headlineLarge
-                          ?.copyWith(
-                            shadows: [
-                              Shadow(
-                                color: AppColors.grayOverlayMedium,
-                                blurRadius: AppMetrics.blurRadiusXXLarge,
-                                offset: const Offset(
-                                  0,
-                                  AppMetrics.offsetMedium,
-                                ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'TURN',
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(
+                                shadows: [
+                                  Shadow(
+                                    color: AppColors.grayOverlayMedium,
+                                    blurRadius: AppMetrics.blurRadiusXXLarge,
+                                    offset: const Offset(
+                                      0,
+                                      AppMetrics.offsetMedium,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
+                        ),
+                        const SizedBox(width: AppMetrics.spacingMedium),
+                        Text(
+                          '${turnState.number}',
+                          style: Theme.of(context).textTheme.headlineLarge
+                              ?.copyWith(
+                                fontSize: 64,
+                                fontWeight: FontWeight.w900,
+                                shadows: [
+                                  Shadow(
+                                    color: AppColors.grayOverlayMedium,
+                                    blurRadius: AppMetrics.blurRadiusXXLarge,
+                                    offset: const Offset(
+                                      0,
+                                      AppMetrics.offsetMedium,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                        ),
+                      ],
                     ),
                     Text(
                       '${turnState.phase == TurnPhase.top ? "TOP" : "BOTTOM"} PHASE',
