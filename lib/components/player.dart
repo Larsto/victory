@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:victory/providers/player_names_provider.dart';
+import 'package:victory/providers/points_provider.dart';
+import 'package:victory/models/turn_state.dart';
 
-class PlayerComponent extends StatelessWidget {
+class PlayerComponent extends ConsumerStatefulWidget {
   final String leftHeaderText;
-  final int leftPoints;
+  final int primaryPoints;
   final String rightHeaderText;
-  final int rightPoints;
+  final int secondaryPoints;
+  final bool isPlayerSelected;
+  final bool topPlayer;
+  final VoidCallback? onPlayerToggle;
   final Color? backgroundColor;
   final Color? textColor;
   final double? width;
@@ -13,9 +20,12 @@ class PlayerComponent extends StatelessWidget {
   const PlayerComponent({
     super.key,
     required this.leftHeaderText,
-    required this.leftPoints,
+    required this.primaryPoints,
     required this.rightHeaderText,
-    required this.rightPoints,
+    required this.secondaryPoints,
+    required this.topPlayer,
+    this.isPlayerSelected = true,
+    this.onPlayerToggle,
     this.backgroundColor,
     this.textColor,
     this.width,
@@ -23,13 +33,43 @@ class PlayerComponent extends StatelessWidget {
   });
 
   @override
+  ConsumerState<PlayerComponent> createState() => _PlayerComponentState();
+}
+
+class _PlayerComponentState extends ConsumerState<PlayerComponent> {
+  late TextEditingController _playerNameController;
+
+  @override
+  void initState() {
+    super.initState();
+    _playerNameController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    _playerNameController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final playerNames = ref.watch(playerNamesProvider);
+
+    // Update controller based on player number
+    final currentPlayerName = widget.topPlayer
+        ? playerNames.leftPlayerName
+        : playerNames.rightPlayerName;
+
+    if (_playerNameController.text != currentPlayerName) {
+      _playerNameController.text = currentPlayerName;
+    }
     return Container(
-      width: width,
-      height: height,
+      width: widget.width,
+      height: widget.height,
       decoration: BoxDecoration(
         color:
-            backgroundColor ?? Theme.of(context).colorScheme.primaryContainer,
+            widget.backgroundColor ??
+            Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
@@ -39,7 +79,46 @@ class PlayerComponent extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          Text('data'),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: widget.isPlayerSelected
+                  ? Colors.blue.withOpacity(0.2)
+                  : Colors.red.withOpacity(0.2),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: widget.isPlayerSelected ? Colors.blue : Colors.red,
+                width: 2,
+              ),
+            ),
+            child: TextField(
+              controller: _playerNameController,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: widget.isPlayerSelected
+                    ? Colors.blue[700]
+                    : Colors.red[700],
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                contentPadding: EdgeInsets.zero,
+                isDense: true,
+              ),
+              onChanged: (value) {
+                if (widget.topPlayer) {
+                  ref
+                      .read(playerNamesProvider.notifier)
+                      .updateLeftPlayerName(value);
+                } else {
+                  ref
+                      .read(playerNamesProvider.notifier)
+                      .updateRightPlayerName(value);
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
           Row(
             children: [
               // Left Column
@@ -48,25 +127,66 @@ class PlayerComponent extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      leftHeaderText,
+                      widget.leftHeaderText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color:
-                            textColor ??
+                            widget.textColor ??
                             Theme.of(context).colorScheme.onPrimaryContainer,
                         fontWeight: FontWeight.w500,
                       ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      leftPoints.toString(),
-                      style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        color:
-                            textColor ??
-                            Theme.of(context).colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            if (widget.topPlayer) {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .decrementPlayerOnePrimary();
+                            } else {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .decrementPlayerTwoPrimary();
+                            }
+                          },
+                          icon: const Icon(Icons.remove_circle_outline),
+                          iconSize: 20,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            widget.primaryPoints.toString(),
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(
+                                  color:
+                                      widget.textColor ??
+                                      Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimaryContainer,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            if (widget.topPlayer) {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .incrementPlayerOnePrimary();
+                            } else {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .incrementPlayerTwoPrimary();
+                            }
+                          },
+                          icon: const Icon(Icons.add_circle_outline),
+                          iconSize: 20,
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -83,25 +203,66 @@ class PlayerComponent extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      rightHeaderText,
+                      widget.rightHeaderText,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         color:
-                            textColor ??
+                            widget.textColor ??
                             Theme.of(context).colorScheme.onPrimaryContainer,
                         fontWeight: FontWeight.w500,
                       ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      rightPoints.toString(),
-                      style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        color:
-                            textColor ??
-                            Theme.of(context).colorScheme.onPrimaryContainer,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      textAlign: TextAlign.center,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          onPressed: () {
+                            if (widget.topPlayer) {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .decrementPlayerOneSecondary();
+                            } else {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .decrementPlayerTwoSecondary();
+                            }
+                          },
+                          icon: const Icon(Icons.remove_circle_outline),
+                          iconSize: 20,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(
+                            widget.secondaryPoints.toString(),
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(
+                                  color:
+                                      widget.textColor ??
+                                      Theme.of(
+                                        context,
+                                      ).colorScheme.onPrimaryContainer,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            if (widget.topPlayer) {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .incrementPlayerOneSecondary();
+                            } else {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .incrementPlayerTwoSecondary();
+                            }
+                          },
+                          icon: const Icon(Icons.add_circle_outline),
+                          iconSize: 20,
+                        ),
+                      ],
                     ),
                   ],
                 ),

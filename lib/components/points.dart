@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:victory/providers/player_names_provider.dart';
+import 'package:victory/providers/points_provider.dart';
 
 class PointsComponent extends ConsumerStatefulWidget {
-  final String leftBottomText;
-  final String rightBottomText;
   final Color? backgroundColor;
   final Color? textColor;
   final double? width;
@@ -12,8 +11,6 @@ class PointsComponent extends ConsumerStatefulWidget {
 
   const PointsComponent({
     super.key,
-    required this.leftBottomText,
-    required this.rightBottomText,
     this.backgroundColor,
     this.textColor,
     this.width,
@@ -45,6 +42,7 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
   @override
   Widget build(BuildContext context) {
     final playerNames = ref.watch(playerNamesProvider);
+    final pointsState = ref.watch(pointsProvider);
 
     // Update controllers when provider state changes
     if (leftTopController.text != playerNames.leftPlayerName) {
@@ -72,8 +70,8 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                TextFormField(
-                  controller: leftTopController,
+                Text(
+                  playerNames.leftPlayerName,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color:
                         widget.textColor ??
@@ -81,18 +79,9 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
                     fontWeight: FontWeight.w600,
                   ),
                   textAlign: TextAlign.center,
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  onChanged: (value) {
-                    ref
-                        .read(playerNamesProvider.notifier)
-                        .updateLeftPlayerName(value);
-                  },
                 ),
                 Text(
-                  widget.leftBottomText,
+                  pointsState.playerOnePoints.toString(),
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     color:
                         widget.textColor ??
@@ -121,8 +110,8 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                TextFormField(
-                  controller: rightTopController,
+                Text(
+                  playerNames.rightPlayerName,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color:
                         widget.textColor ??
@@ -130,18 +119,9 @@ class _PointsComponentState extends ConsumerState<PointsComponent> {
                     fontWeight: FontWeight.w600,
                   ),
                   textAlign: TextAlign.center,
-                  decoration: const InputDecoration(
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  onChanged: (value) {
-                    ref
-                        .read(playerNamesProvider.notifier)
-                        .updateRightPlayerName(value);
-                  },
                 ),
                 Text(
-                  widget.rightBottomText,
+                  pointsState.playerTwoPoints.toString(),
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                     color:
                         widget.textColor ??
