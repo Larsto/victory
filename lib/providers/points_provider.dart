@@ -72,7 +72,7 @@ class PointsState {
       playerOneSecondaryT3 +
       playerOneSecondaryT4 +
       playerOneSecondaryT5 +
-      (playerOneBattleReady ? 10 : 0);
+      (playerOneBattleReady ? 3 : 0);
   int get playerTwoPoints =>
       playerTwoPrimaryT1 +
       playerTwoPrimaryT2 +
@@ -84,7 +84,7 @@ class PointsState {
       playerTwoSecondaryT3 +
       playerTwoSecondaryT4 +
       playerTwoSecondaryT5 +
-      (playerTwoBattleReady ? 10 : 0);
+      (playerTwoBattleReady ? 3 : 0);
 
   PointsState copyWith({
     int? playerOnePrimary,

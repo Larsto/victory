@@ -115,9 +115,9 @@ class VictoryView extends ConsumerWidget {
                 isPlayerSelected:
                     turnState.number < AppMetrics.maxTurns &&
                     turnState.phase == TurnPhase.top,
-                leftHeaderText: 'PRIMARY',
+                leftHeaderText: 'PRIMARY POINTS',
                 primaryPoints: pointsState.playerOnePrimary,
-                rightHeaderText: 'SECONDARY',
+                rightHeaderText: 'SECONDARY POINTS',
                 secondaryPoints: pointsState.playerOneSecondary,
               ),
               const SizedBox(height: AppMetrics.spacingSmall),
@@ -126,9 +126,9 @@ class VictoryView extends ConsumerWidget {
                 isPlayerSelected:
                     turnState.number < AppMetrics.maxTurns &&
                     turnState.phase == TurnPhase.bottom,
-                leftHeaderText: 'PRIMARY',
+                leftHeaderText: 'PRIMARY POINTS',
                 primaryPoints: pointsState.playerTwoPrimary,
-                rightHeaderText: 'SECONDARY',
+                rightHeaderText: 'TACTICS POINTS',
                 secondaryPoints: pointsState.playerTwoSecondary,
               ),
               const SizedBox(

@@ -512,7 +512,7 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                       ),
                       const SizedBox(width: 4.0),
                       Text(
-                        'BATTLE READY',
+                        'GRAND STRATEGY DONE',
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(
                               color: AppColors.textSecondary,
