@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:victory/components/player.dart';
 import 'package:victory/components/points.dart';
+import 'package:victory/components/turn_display.dart';
 import 'package:victory/providers/points_provider.dart';
 import 'package:victory/providers/turn_provider.dart';
-import 'package:victory/providers/player_names_provider.dart';
 import 'package:victory/models/turn_state.dart';
 import 'package:victory/constants/colors.dart';
 import 'package:victory/constants/metrics.dart';
@@ -70,32 +70,18 @@ class VictoryView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final turnState = ref.watch(turnProvider);
     final pointsState = ref.watch(pointsProvider);
-    final playerNamesState = ref.watch(playerNamesProvider);
-
-    // Determine winner when game is over
-    String getWinnerMessage() {
-      if (turnState.number == AppMetrics.maxTurns &&
-          turnState.phase == TurnPhase.top) {
-        if (pointsState.playerOnePoints > pointsState.playerTwoPoints) {
-          return '${playerNamesState.playerOneName} is VICTORIOUS!';
-        } else if (pointsState.playerTwoPoints > pointsState.playerOnePoints) {
-          return '${playerNamesState.playerTwoName} is VICTORIOUS!';
-        } else {
-          return 'HONORABLE TIE!';
-        }
-      }
-      return '';
-    }
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: AppColors.surface,
+        toolbarHeight: 50, // Reduced height for smaller screens
         title: Text(
           title,
           style: const TextStyle(
             color: AppColors.textMuted,
             fontWeight: FontWeight.bold,
-            letterSpacing: AppMetrics.letterSpacingHuge,
+            fontSize: 18, // Smaller font size
+            letterSpacing: AppMetrics.letterSpacingLoose,
           ),
         ),
         actions: [
@@ -104,108 +90,26 @@ class VictoryView extends ConsumerWidget {
               ref.read(turnProvider.notifier).reset();
               ref.read(pointsProvider.notifier).reset();
             },
-            icon: const Icon(Icons.refresh, color: AppColors.secondary),
-            tooltip: 'Purge and Reset',
+            icon: const Icon(
+              Icons.refresh,
+              color: AppColors.secondary,
+              size: 20,
+            ),
+            tooltip: 'Reset',
           ),
         ],
         elevation: AppMetrics.elevationHigh,
         shadowColor: AppColors.grayOverlayMedium,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(AppMetrics.paddingLarge),
-        child: Center(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppMetrics.paddingSmall),
           child: Column(
             children: <Widget>[
-              Column(
-                children: [
-                  if (turnState.number == AppMetrics.maxTurns)
-                    // Show winner message when it's turn 6
-                    Padding(
-                      padding: const EdgeInsets.all(AppMetrics.paddingLarge),
-                      child: Text(
-                        getWinnerMessage(),
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineLarge
-                            ?.copyWith(
-                              color: Colors.red,
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: AppMetrics.letterSpacingLoose,
-                              shadows: [
-                                Shadow(
-                                  color: AppColors.overlayMedium,
-                                  blurRadius: AppMetrics.blurRadiusLarge,
-                                  offset: const Offset(
-                                    0,
-                                    AppMetrics.offsetMedium,
-                                  ),
-                                ),
-                              ],
-                            ),
-                      ),
-                    )
-                  else ...[
-                    // Show normal turn info when not turn 6
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'TURN',
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                shadows: [
-                                  Shadow(
-                                    color: AppColors.grayOverlayMedium,
-                                    blurRadius: AppMetrics.blurRadiusXXLarge,
-                                    offset: const Offset(
-                                      0,
-                                      AppMetrics.offsetMedium,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                        ),
-                        const SizedBox(width: AppMetrics.spacingMedium),
-                        Text(
-                          '${turnState.number}',
-                          style: Theme.of(context).textTheme.headlineLarge
-                              ?.copyWith(
-                                fontSize: 64,
-                                fontWeight: FontWeight.w900,
-                                shadows: [
-                                  Shadow(
-                                    color: AppColors.grayOverlayMedium,
-                                    blurRadius: AppMetrics.blurRadiusXXLarge,
-                                    offset: const Offset(
-                                      0,
-                                      AppMetrics.offsetMedium,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '${turnState.phase == TurnPhase.top ? "TOP" : "BOTTOM"} PHASE',
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(
-                            color: AppColors.secondary,
-                            shadows: [
-                              Shadow(
-                                color: AppColors.grayOverlayLight,
-                                blurRadius: AppMetrics.blurRadiusLarge,
-                                offset: const Offset(0, AppMetrics.offsetSmall),
-                              ),
-                            ],
-                          ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: AppMetrics.spacingLarge),
+              const TurnDisplayComponent(),
+              const SizedBox(height: AppMetrics.spacingSmall),
               PointsComponent(),
-              const SizedBox(height: AppMetrics.spacingLarge),
+              const SizedBox(height: AppMetrics.spacingSmall),
               PlayerComponent(
                 topPlayer: true,
                 isPlayerSelected:
@@ -216,7 +120,7 @@ class VictoryView extends ConsumerWidget {
                 rightHeaderText: 'SECONDARY',
                 secondaryPoints: pointsState.playerOneSecondary,
               ),
-              const SizedBox(height: AppMetrics.spacingLarge),
+              const SizedBox(height: AppMetrics.spacingSmall),
               PlayerComponent(
                 topPlayer: false,
                 isPlayerSelected:
@@ -227,6 +131,9 @@ class VictoryView extends ConsumerWidget {
                 rightHeaderText: 'SECONDARY',
                 secondaryPoints: pointsState.playerTwoSecondary,
               ),
+              const SizedBox(
+                height: 80,
+              ), // Add space for floating action button
             ],
           ),
         ),
@@ -251,6 +158,7 @@ class VictoryView extends ConsumerWidget {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         elevation: AppMetrics.elevationHigh,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap, // More compact
         label: Text(
           (turnState.number == AppMetrics.maxTurns &&
                   turnState.phase == TurnPhase.top)
@@ -258,7 +166,8 @@ class VictoryView extends ConsumerWidget {
               : 'NEXT TURN',
           style: const TextStyle(
             fontWeight: FontWeight.bold,
-            letterSpacing: AppMetrics.letterSpacingXLoose,
+            fontSize: 12, // Smaller font
+            letterSpacing: AppMetrics.letterSpacingLoose,
           ),
         ),
         icon: Icon(
@@ -266,6 +175,7 @@ class VictoryView extends ConsumerWidget {
                   turnState.phase == TurnPhase.top)
               ? Icons.restart_alt
               : Icons.arrow_forward,
+          size: 18, // Smaller icon
         ),
       ),
     );

@@ -96,7 +96,7 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                 ),
               ],
       ),
-      padding: const EdgeInsets.all(AppMetrics.paddingLarge),
+      padding: const EdgeInsets.all(AppMetrics.paddingSmall),
       child: Column(
         children: [
           Container(
@@ -131,8 +131,8 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
               controller: _playerNameController,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: widget.isPlayerSelected
-                    ? AppColors.textSecondary
-                    : AppColors.textMuted,
+                    ? AppColors.textPrimary
+                    : AppColors.textSecondary,
                 fontWeight: FontWeight.bold,
                 letterSpacing: AppMetrics.letterSpacingXLoose,
                 shadows: widget.isPlayerSelected
@@ -434,6 +434,48 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                     ),
                   ],
                 ),
+              ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              const SizedBox(height: AppMetrics.spacingSmall),
+              Checkbox(
+                value: widget.topPlayer
+                    ? pointsState.playerOneBattleReady
+                    : pointsState.playerTwoBattleReady,
+                onChanged: (bool? value) {
+                  if (value != null) {
+                    if (widget.topPlayer) {
+                      ref
+                          .read(pointsProvider.notifier)
+                          .setPlayerOneBattleReady(value);
+                    } else {
+                      ref
+                          .read(pointsProvider.notifier)
+                          .setPlayerTwoBattleReady(value);
+                    }
+                  }
+                },
+                activeColor: AppColors.primary,
+                checkColor: AppColors.white,
+                side: BorderSide(
+                  color: widget.isPlayerSelected
+                      ? AppColors.borderActive
+                      : AppColors.borderInactive,
+                  width: 2,
+                ),
+              ),
+              Text(
+                'BATTLE READY',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: AppMetrics.letterSpacingLoose,
+                  fontSize: 12,
+                ),
+                textAlign: TextAlign.center,
               ),
             ],
           ),

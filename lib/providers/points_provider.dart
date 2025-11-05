@@ -28,6 +28,8 @@ class PointsState {
   final int playerTwoSecondaryT3;
   final int playerTwoSecondaryT4;
   final int playerTwoSecondaryT5;
+  final bool playerOneBattleReady;
+  final bool playerTwoBattleReady;
 
   const PointsState({
     required this.playerOnePrimary,
@@ -54,6 +56,8 @@ class PointsState {
     required this.playerTwoSecondaryT3,
     required this.playerTwoSecondaryT4,
     required this.playerTwoSecondaryT5,
+    required this.playerOneBattleReady,
+    required this.playerTwoBattleReady,
   });
 
   // Computed properties that combine all turn-specific points for total game score
@@ -67,7 +71,8 @@ class PointsState {
       playerOneSecondaryT2 +
       playerOneSecondaryT3 +
       playerOneSecondaryT4 +
-      playerOneSecondaryT5;
+      playerOneSecondaryT5 +
+      (playerOneBattleReady ? 10 : 0);
   int get playerTwoPoints =>
       playerTwoPrimaryT1 +
       playerTwoPrimaryT2 +
@@ -78,7 +83,8 @@ class PointsState {
       playerTwoSecondaryT2 +
       playerTwoSecondaryT3 +
       playerTwoSecondaryT4 +
-      playerTwoSecondaryT5;
+      playerTwoSecondaryT5 +
+      (playerTwoBattleReady ? 10 : 0);
 
   PointsState copyWith({
     int? playerOnePrimary,
@@ -105,6 +111,8 @@ class PointsState {
     int? playerTwoSecondaryT3,
     int? playerTwoSecondaryT4,
     int? playerTwoSecondaryT5,
+    bool? playerOneBattleReady,
+    bool? playerTwoBattleReady,
   }) {
     return PointsState(
       playerOnePrimary: playerOnePrimary ?? this.playerOnePrimary,
@@ -131,6 +139,8 @@ class PointsState {
       playerTwoSecondaryT3: playerTwoSecondaryT3 ?? this.playerTwoSecondaryT3,
       playerTwoSecondaryT4: playerTwoSecondaryT4 ?? this.playerTwoSecondaryT4,
       playerTwoSecondaryT5: playerTwoSecondaryT5 ?? this.playerTwoSecondaryT5,
+      playerOneBattleReady: playerOneBattleReady ?? this.playerOneBattleReady,
+      playerTwoBattleReady: playerTwoBattleReady ?? this.playerTwoBattleReady,
     );
   }
 
@@ -162,7 +172,9 @@ class PointsState {
           playerTwoSecondaryT2 == other.playerTwoSecondaryT2 &&
           playerTwoSecondaryT3 == other.playerTwoSecondaryT3 &&
           playerTwoSecondaryT4 == other.playerTwoSecondaryT4 &&
-          playerTwoSecondaryT5 == other.playerTwoSecondaryT5;
+          playerTwoSecondaryT5 == other.playerTwoSecondaryT5 &&
+          playerOneBattleReady == other.playerOneBattleReady &&
+          playerTwoBattleReady == other.playerTwoBattleReady;
 
   @override
   int get hashCode => Object.hash(
@@ -184,6 +196,16 @@ class PointsState {
     playerTwoPrimaryT2,
     playerTwoPrimaryT3,
     playerTwoPrimaryT4,
+    Object.hash(
+      playerTwoPrimaryT5,
+      playerTwoSecondaryT1,
+      playerTwoSecondaryT2,
+      playerTwoSecondaryT3,
+      playerTwoSecondaryT4,
+      playerTwoSecondaryT5,
+      playerOneBattleReady,
+      playerTwoBattleReady,
+    ),
   );
 
   @override
@@ -220,6 +242,8 @@ class Points extends _$Points {
       playerTwoSecondaryT3: 0,
       playerTwoSecondaryT4: 0,
       playerTwoSecondaryT5: 0,
+      playerOneBattleReady: false,
+      playerTwoBattleReady: false,
     );
   }
 
@@ -498,6 +522,23 @@ class Points extends _$Points {
     );
   }
 
+  // Battle Ready methods
+  void togglePlayerOneBattleReady() {
+    state = state.copyWith(playerOneBattleReady: !state.playerOneBattleReady);
+  }
+
+  void togglePlayerTwoBattleReady() {
+    state = state.copyWith(playerTwoBattleReady: !state.playerTwoBattleReady);
+  }
+
+  void setPlayerOneBattleReady(bool value) {
+    state = state.copyWith(playerOneBattleReady: value);
+  }
+
+  void setPlayerTwoBattleReady(bool value) {
+    state = state.copyWith(playerTwoBattleReady: value);
+  }
+
   void reset() {
     state = const PointsState(
       playerOnePrimary: 0,
@@ -524,6 +565,8 @@ class Points extends _$Points {
       playerTwoSecondaryT3: 0,
       playerTwoSecondaryT4: 0,
       playerTwoSecondaryT5: 0,
+      playerOneBattleReady: false,
+      playerTwoBattleReady: false,
     );
   }
 }
