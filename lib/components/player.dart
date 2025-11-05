@@ -237,11 +237,14 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                 : AppColors.iconInactive,
                           ),
                           iconSize: AppMetrics.iconSizeMedium,
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          padding: EdgeInsets.zero,
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppMetrics.spacingSmall,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
                           child: Text(
                             widget.primaryPoints.toString(),
                             style: Theme.of(context).textTheme.headlineLarge
@@ -284,6 +287,11 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                 : AppColors.iconInactive,
                           ),
                           iconSize: AppMetrics.iconSizeMedium,
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          padding: EdgeInsets.zero,
                         ),
                       ],
                     ),
@@ -382,11 +390,14 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                 : AppColors.iconInactive,
                           ),
                           iconSize: AppMetrics.iconSizeMedium,
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          padding: EdgeInsets.zero,
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppMetrics.spacingSmall,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
                           child: Text(
                             widget.secondaryPoints.toString(),
                             style: Theme.of(context).textTheme.headlineLarge
@@ -429,6 +440,11 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
                                 : AppColors.iconInactive,
                           ),
                           iconSize: AppMetrics.iconSizeMedium,
+                          constraints: const BoxConstraints(
+                            minWidth: 48,
+                            minHeight: 48,
+                          ),
+                          padding: EdgeInsets.zero,
                         ),
                       ],
                     ),
@@ -441,41 +457,74 @@ class _PlayerComponentState extends ConsumerState<PlayerComponent> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               const SizedBox(height: AppMetrics.spacingSmall),
-              Checkbox(
-                value: widget.topPlayer
-                    ? pointsState.playerOneBattleReady
-                    : pointsState.playerTwoBattleReady,
-                onChanged: (bool? value) {
-                  if (value != null) {
-                    if (widget.topPlayer) {
-                      ref
-                          .read(pointsProvider.notifier)
-                          .setPlayerOneBattleReady(value);
-                    } else {
-                      ref
-                          .read(pointsProvider.notifier)
-                          .setPlayerTwoBattleReady(value);
-                    }
+              InkWell(
+                onTap: () {
+                  final currentValue = widget.topPlayer
+                      ? pointsState.playerOneBattleReady
+                      : pointsState.playerTwoBattleReady;
+                  if (widget.topPlayer) {
+                    ref
+                        .read(pointsProvider.notifier)
+                        .setPlayerOneBattleReady(!currentValue);
+                  } else {
+                    ref
+                        .read(pointsProvider.notifier)
+                        .setPlayerTwoBattleReady(!currentValue);
                   }
                 },
-                activeColor: AppColors.primary,
-                checkColor: AppColors.white,
-                side: BorderSide(
-                  color: widget.isPlayerSelected
-                      ? AppColors.borderActive
-                      : AppColors.borderInactive,
-                  width: 2,
+                borderRadius: BorderRadius.circular(
+                  AppMetrics.borderRadiusSmall,
                 ),
-              ),
-              Text(
-                'BATTLE READY',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: AppMetrics.letterSpacingLoose,
-                  fontSize: 12,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4.0,
+                    vertical: 4.0,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Checkbox(
+                        value: widget.topPlayer
+                            ? pointsState.playerOneBattleReady
+                            : pointsState.playerTwoBattleReady,
+                        onChanged: (bool? value) {
+                          if (value != null) {
+                            if (widget.topPlayer) {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .setPlayerOneBattleReady(value);
+                            } else {
+                              ref
+                                  .read(pointsProvider.notifier)
+                                  .setPlayerTwoBattleReady(value);
+                            }
+                          }
+                        },
+                        activeColor: AppColors.primary,
+                        checkColor: AppColors.white,
+                        side: BorderSide(
+                          color: widget.isPlayerSelected
+                              ? AppColors.borderActive
+                              : AppColors.borderInactive,
+                          width: 2,
+                        ),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      const SizedBox(width: 4.0),
+                      Text(
+                        'BATTLE READY',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: AppColors.textSecondary,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: AppMetrics.letterSpacingLoose,
+                              fontSize: 12,
+                            ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
-                textAlign: TextAlign.center,
               ),
             ],
           ),
